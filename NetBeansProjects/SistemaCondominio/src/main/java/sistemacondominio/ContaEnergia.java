@@ -58,5 +58,13 @@ public class ContaEnergia implements Conta {
            valorTotal = valorTotal*1.22f; // valor com cobrança de impostos
        }
         return valorTotal;
-    }    
+    }
+
+    @Override
+    public String toString() {
+        return "[" + "Mês de Referência = " + mesReferencia + "\n"
+                +"Consumo = " + consumoKwh +" KWH"+ "\n"+
+                "Valor = R$ "+valorTotal()+"]";
+    }
+    
 }
