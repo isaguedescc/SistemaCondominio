@@ -2,13 +2,15 @@
 package sistemacondominio;
 
 public class ContaEnergia implements Conta {
+    private String mesReferencia;
     private int mesAtual;
     private int mesAnterior = 0;
     private int consumoKwh;
 
-    public ContaEnergia(int mesAtual, int mesAnterior) {
+    public ContaEnergia(int mesAtual, int mesAnterior,String mesReferencia) {
         this.mesAtual = mesAtual;
         this.mesAnterior = mesAnterior;
+        this.mesReferencia = mesReferencia;
     }
 
     public int getMesAtual() {
@@ -35,7 +37,16 @@ public class ContaEnergia implements Conta {
         int consumo = getMesAtual() - getMesAnterior();
         return consumo;
     }
-                
+
+    public String getMesReferencia() {
+        return mesReferencia;
+    }
+
+    public void setMesReferencia(String mesReferencia) {
+        this.mesReferencia = mesReferencia;
+    }
+    
+    
     @Override
     public float valorTotal(){ 
        float valorTotal;
