@@ -15,33 +15,40 @@ public class Imovel {
        this.EnergiaConta = EnergiaConta;
    }
    
-   public void calculoValorMedio(List<ContaEnergia> EnergiaConta){
+   public int getCodigo(){
+       return codigo;
+   }
+   
+   public float calculoValorMedio(List<ContaEnergia> EnergiaConta){
        float valorMedio;
        float soma=0;
        
-       while(it.hasNext()){
-        soma += EnergiaConta.get(codigo).valorTotal();
+       for (ContaEnergia i : EnergiaConta) {
+           soma += i.valorTotal();
        }
-       
        valorMedio = soma/EnergiaConta.size();
        
-       if(EnergiaConta.size()<12){// caso não tenha os 12 meses completos
-           System.out.println("Valor médio: R$ "+valorMedio);
-           System.out.println("Observação: Não há registro completo dos últimos 12 meses!");
-       }else{
-         System.out.println("Valor médio: R$ "+valorMedio);
-       }
+       return valorMedio;
     }
    
-   public float contaMaisCara(List<ContaEnergia> EnergiaConta){ // incompleto
+   public void valorAcimaMedia(List<ContaEnergia> EnergiaConta){
+      float valorMedio = calculoValorMedio(EnergiaConta);
+      for (ContaEnergia i : EnergiaConta){
+          if(i.valorTotal()>valorMedio){
+              System.out.println(i);
+          }
+      }
+   }
+   
+   public float contaMaisCara(List<ContaEnergia> EnergiaConta){ 
        float maisCara = EnergiaConta.getFirst().valorTotal();
-       while(it.hasNext()){// tem um erro aqui só não sei qual ainda...
-            float aux = EnergiaConta.get(codigo +1).valorTotal();// +1 pq os codigos são em ordem sequencial 
-            if(maisCara<aux){
-                maisCara = aux;
+       while(it.hasNext()){
+           ContaEnergia aux = it.next();
+            if(maisCara<aux.valorTotal()){
+                maisCara = aux.valorTotal();
             }
        }
-       return maisCara;
+       return maisCara;   
    }
    
    public void resumo(List<ContaEnergia> EnergiaConta,String mesRef){ // resumo de 1 mes espercifico
