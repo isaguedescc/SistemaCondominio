@@ -31,7 +31,7 @@ public class ContaEnergia implements Conta {
         return consumoKwh;
     }
     
-    public float consumoKwh(){
+    public float consumoKwh(){ // calcula o consumo por mês
         int consumo = getMesAtual() - getMesAnterior();
         return consumo;
     }
@@ -40,11 +40,11 @@ public class ContaEnergia implements Conta {
     public float valorTotal(){ 
        float valorTotal;
        if(consumoKwh() <90){
-           valorTotal = consumoKwh()*0.92f;
+           valorTotal = consumoKwh()*0.92f;// valor da conta se o consumo < 90 kwh
        }else{
            float valorConsumo = consumoKwh()*0.92f;
            valorTotal = valorConsumo*1.025f;
-           valorTotal = valorTotal*1.22f;
+           valorTotal = valorTotal*1.22f; // valor com cobrança de impostos
        }
         return valorTotal;
     }    
