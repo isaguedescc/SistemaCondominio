@@ -64,4 +64,15 @@ public class Imovel {
            System.out.println(i);
        }
    }
+   
+   public String comparaContas(List<ContaEnergia> EnergiaConta, int mes1, int mes2){       
+       String maisCara;
+       if(EnergiaConta.get(mes1).valorTotal()>EnergiaConta.get(mes2).valorTotal()){
+           maisCara = EnergiaConta.get(mes1).getMesReferencia();
+       }else{
+           maisCara = EnergiaConta.get(mes2).getMesReferencia();
+       }
+       
+       return maisCara;
+   }
 }
