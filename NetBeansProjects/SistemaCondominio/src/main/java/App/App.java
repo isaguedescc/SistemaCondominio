@@ -4,11 +4,16 @@
 
 package App;
 
+import java.util.ArrayList;
+import java.util.List;
+import sistemacondominio.Imovel;
 /**
  *
  * @author isa
  */
-public class SistemaCondominio {
-
-    
+public class App {
+    public static void main(String[] args) {
+        List<Imovel> condominio = new ArrayList<>();
+        
+    }
 }

@@ -10,6 +10,7 @@ import java.util.List;
 public class Condominio {
     private List<Imovel> habitacoes = new ArrayList<>();
     
+    
     public Condominio(List<Imovel> habitacoes){
         this.habitacoes = habitacoes;
     }
