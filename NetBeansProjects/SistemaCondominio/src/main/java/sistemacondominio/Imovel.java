@@ -14,6 +14,10 @@ public class Imovel {
        this.codigo = codigo;
        this.EnergiaConta = EnergiaConta;
    }
+
+    public void setCodigo(int codigo) {
+        this.codigo = codigo;
+    }
    
    public int getCodigo(){
        return codigo;
@@ -50,7 +54,7 @@ public class Imovel {
        }
        return maisCara;   
    }
-   
+  
    public void resumo(List<ContaEnergia> EnergiaConta,String mesRef){ // resumo de 1 mes espercifico
        for(int i =0; i< EnergiaConta.size();i++){
            if(EnergiaConta.get(i).getMesReferencia().equals(mesRef))
