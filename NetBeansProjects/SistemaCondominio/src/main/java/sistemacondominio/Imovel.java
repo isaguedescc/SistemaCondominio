@@ -6,7 +6,7 @@ import java.util.Iterator; //pra conseguir percorrer a lista
 
 
 public class Imovel {
-   private int codigo;
+   protected int codigo;
    List<ContaEnergia> EnergiaConta = new ArrayList<>();
    Iterator<ContaEnergia> it = EnergiaConta.iterator();
    
