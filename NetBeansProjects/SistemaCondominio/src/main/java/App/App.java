@@ -23,7 +23,7 @@ public class App {
         ContaEnergia [] contas = new ContaEnergia[12];
         
         // dados para consulta
-        contas[0]  = new ContaEnergia(1000,0, "Janeiro");
+        contas[0]  = new ContaEnergia(452,0, "Janeiro");
         contas[1]  = new ContaEnergia(1085, contas[0].getMesAtual(), "Fevereiro");
         contas[2]  = new ContaEnergia(1180, contas[1].getMesAtual(), "Março");
         contas[3]  = new ContaEnergia(1290, contas[2].getMesAtual(), "Abril");
@@ -61,12 +61,13 @@ public class App {
             }
             
             if(posicao ==-1){
-                System.out.println("Código inexistente. Tente novamente!!!");
+                System.out.println("Código inexistente. Tente novamente!");
             }
             
        do{
+            System.out.println("-------------------------");
             System.out.println("Menu");
-            System.out.println("------------------------------");
+            System.out.println("-------------------------");
             System.out.println("1 - Resumo Anual");
             System.out.println("2 - Resumo de um mês espercífico");
             System.out.println("3 - Valor médio dos últimos 12 meses");
@@ -91,7 +92,13 @@ public class App {
                     +condominio.get(posicao).calculoValorMedio());
                     break;
                 case 4:
-                   // condominio.get(posicao).comparaContas(conta, num, num);// imcompleto/lógica errada
+                    System.out.println("Digite o 1° mês para ser comparado: ");
+                    String mes1 = entrada.next();
+                    System.out.println("Digite o 2° mês para ser consultado: ");
+                    String mes2 = entrada.next();
+                    
+                    condominio.get(posicao).comparaContas(mes1, mes2);
+                    
                     break;
                 case 5:
                     condominio.get(posicao).valorAcimaMedia();

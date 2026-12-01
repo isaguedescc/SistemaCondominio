@@ -69,14 +69,22 @@ public class Imovel {
        }
    }
    
-   /*public String comparaContas(List<ContaEnergia> EnergiaConta, String mes1, String mes2){ // mudar variaveis mes1 e mes2 para String  
-       String maisCara;
-       if(EnergiaConta.){
-           maisCara = EnergiaConta.get(mes1).getMesReferencia();
-       }else{
-           maisCara = EnergiaConta.get(mes2).getMesReferencia();
+   public ContaEnergia mesProcurado(String mes){
+        ContaEnergia  mesProcurado = null;
+        for(int i =0; i< EnergiaConta.size();i++){
+           if(EnergiaConta.get(i).getMesReferencia().equals(mes))
+               mesProcurado = EnergiaConta.get(i);
        }
-       
-       return maisCara;
-   }*/
+       return mesProcurado;
+    }
+   
+   public void comparaContas(String mes1, String mes2){ 
+        if(mesProcurado(mes1).valorTotal()>mesProcurado(mes2).valorTotal()){
+            System.out.println("O mes de "+ mes1+" possui  o valor mais caro.");
+        }else if(mesProcurado(mes1).valorTotal()<mesProcurado(mes2).valorTotal()){
+            System.out.println("O mes de "+ mes1+" possui  o valor mais caro.");  
+           }else{
+            System.out.println("Os meses consultados possuem valores iguais.");
+           }
+   }
 }

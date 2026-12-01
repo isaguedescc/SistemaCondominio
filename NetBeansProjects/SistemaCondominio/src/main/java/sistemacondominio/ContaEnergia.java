@@ -6,7 +6,9 @@ public class ContaEnergia implements Conta {
     private int mesAtual;
     private int mesAnterior = 0;
     private int consumoKwh;
-
+    
+    public ContaEnergia(){
+    }
     public ContaEnergia(int mesAtual, int mesAnterior,String mesReferencia) {
         this.mesAtual = mesAtual;
         this.mesAnterior = mesAnterior;
