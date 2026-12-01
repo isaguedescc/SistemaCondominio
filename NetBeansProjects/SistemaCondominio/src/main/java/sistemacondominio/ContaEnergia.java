@@ -10,6 +10,7 @@ public class ContaEnergia implements Conta {
     public ContaEnergia(int mesAtual, int mesAnterior,String mesReferencia) {
         this.mesAtual = mesAtual;
         this.mesAnterior = mesAnterior;
+        this.consumoKwh = consumoKwh();
         this.mesReferencia = mesReferencia;
     }
 
@@ -33,7 +34,8 @@ public class ContaEnergia implements Conta {
         return consumoKwh;
     }
     
-    public float consumoKwh(){ // calcula o consumo por mês
+    public int consumoKwh(){
+        // calcula o consumo por mês
         int consumo = getMesAtual() - getMesAnterior();
         return consumo;
     }
@@ -64,7 +66,8 @@ public class ContaEnergia implements Conta {
     public String toString() {
         return "[" + "Mês de Referência = " + mesReferencia + "\n"
                 +"Consumo = " + consumoKwh +" KWH"+ "\n"+
-                "Valor = R$ "+valorTotal()+"]";
+                "Valor = R$ "+valorTotal()+"]"+"\n"+
+                "--------------------------------------------";
     }
     
 }

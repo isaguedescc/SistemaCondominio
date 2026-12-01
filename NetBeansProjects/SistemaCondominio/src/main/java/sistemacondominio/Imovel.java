@@ -23,7 +23,7 @@ public class Imovel {
        return codigo;
    }
    
-   public float calculoValorMedio(List<ContaEnergia> EnergiaConta){
+   public float calculoValorMedio(){
        float valorMedio;
        float soma=0;
        
@@ -35,8 +35,8 @@ public class Imovel {
        return valorMedio;
     }
    
-   public void valorAcimaMedia(List<ContaEnergia> EnergiaConta){
-      float valorMedio = calculoValorMedio(EnergiaConta);
+   public void valorAcimaMedia(){
+      float valorMedio = calculoValorMedio();
       for (ContaEnergia i : EnergiaConta){
           if(i.valorTotal()>valorMedio){
               System.out.println(i);
@@ -44,7 +44,7 @@ public class Imovel {
       }
    }
    
-   public float contaMaisCara(List<ContaEnergia> EnergiaConta){ 
+   public float contaMaisCara(){ 
        float maisCara = EnergiaConta.getFirst().valorTotal();
        while(it.hasNext()){
            ContaEnergia aux = it.next();
@@ -55,28 +55,28 @@ public class Imovel {
        return maisCara;   
    }
   
-   public void resumo(List<ContaEnergia> EnergiaConta,String mesRef){ // resumo de 1 mes espercifico
+   public void resumo(String mesRef){ // resumo de 1 mes espercifico
        for(int i =0; i< EnergiaConta.size();i++){
            if(EnergiaConta.get(i).getMesReferencia().equals(mesRef))
                System.out.println(EnergiaConta.get(i));
        }
    }
    
-   public void resumoAnual(List<ContaEnergia> EnergiaConta){
+   public void resumoAnual(){
        System.out.println("RESUMO ANUAL - ENERGIA");
        for(ContaEnergia i:EnergiaConta){
            System.out.println(i);
        }
    }
    
-   public String comparaContas(List<ContaEnergia> EnergiaConta, int mes1, int mes2){       
+   /*public String comparaContas(List<ContaEnergia> EnergiaConta, String mes1, String mes2){ // mudar variaveis mes1 e mes2 para String  
        String maisCara;
-       if(EnergiaConta.get(mes1).valorTotal()>EnergiaConta.get(mes2).valorTotal()){
+       if(EnergiaConta.){
            maisCara = EnergiaConta.get(mes1).getMesReferencia();
        }else{
            maisCara = EnergiaConta.get(mes2).getMesReferencia();
        }
        
        return maisCara;
-   }
+   }*/
 }
