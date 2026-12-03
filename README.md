@@ -62,7 +62,7 @@ Cada imóvel possui um **código de registro numérico** e armazena as contas do
 
 O diagrama UML foi construído no Lucidchart e está disponível neste repositório:
 
-![Diagrama de classes](SistemaCondominio/Gestao_de_Codominio_ContaEnergia_UML.png)
+![Diagrama UMl](Gestao_de_Codominio_ContaEnergia_UML.png)
 
 Resumo dos relacionamentos:
 
