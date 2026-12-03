@@ -168,7 +168,4 @@ Nas opções 2 e 4, digite o nome do mês a ser pesquisado(Note: o código aceit
 
 ## 👩‍💻 Autor
 
-**Isadora Aparecida G. Cavalcante**
-
-Análise e Desenvolvimento de Sistemas – IFTO
-Disciplina: Programação Orientada a Objetos
+**Isadora Aparecida G. Cavalcante**  [![GitHub](https://img.shields.io/badge/GitHub-isaguedescc-181717?logo=github)](https://github.com/isaguedescc)
