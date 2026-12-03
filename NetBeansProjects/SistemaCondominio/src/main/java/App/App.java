@@ -1,10 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
 
 package App;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 import sistemacondominio.Imovel;
@@ -22,7 +20,7 @@ public class App {
         List<ContaEnergia> conta = new ArrayList<>();
         ContaEnergia [] contas = new ContaEnergia[12];
         
-        // dados para consulta
+        // dados para consulta 
         contas[0]  = new ContaEnergia(452,0, "Janeiro");
         contas[1]  = new ContaEnergia(1085, contas[0].getMesAtual(), "Fevereiro");
         contas[2]  = new ContaEnergia(1180, contas[1].getMesAtual(), "Março");
@@ -36,21 +34,17 @@ public class App {
         contas[10] = new ContaEnergia(1980, contas[9].getMesAtual(),"Novembro");
         contas[11] = new ContaEnergia(2095, contas[10].getMesAtual(),"Dezembro");
         
-        for(ContaEnergia c: contas){
-            conta.add(c);
-        }
+        conta.addAll(Arrays.asList(contas));
         
         condominio.add(new Imovel(1,conta));
         
         
         System.out.println("Gestão - Conta de Energia");
-        int cod;
-        int num; 
         int posicao = -1;
             
         while(posicao == -1){
             System.out.println("Digite o código do seu imovel: ");
-            cod = entrada.nextInt();
+            int cod = entrada.nextInt();
             for(Imovel cd: condominio){
                 if(cd.getCodigo() == cod){
                     System.out.println("Seja bem-vindo(a)!");
@@ -58,12 +52,13 @@ public class App {
                     break;
                     }
                 }
-            }
-            
             if(posicao ==-1){
                 System.out.println("Código inexistente. Tente novamente!");
             }
+        }
             
+            
+       int num; 
        do{
             System.out.println("-------------------------");
             System.out.println("Menu");

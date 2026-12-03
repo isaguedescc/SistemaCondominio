@@ -4,7 +4,7 @@ package sistemacondominio;
 public class ContaEnergia implements Conta {
     private String mesReferencia;
     private int mesAtual;
-    private int mesAnterior = 0;
+    private int mesAnterior;
     private int consumoKwh;
     
     public ContaEnergia(){
@@ -21,6 +21,9 @@ public class ContaEnergia implements Conta {
     }
 
     public void setMesAtual(int mesAtual) {
+        if(mesAtual < getMesAnterior()){
+            throw new IllegalArgumentException("A leitura do mês atual não pode ser menor que do mês anterior.");
+        }
         this.mesAtual = mesAtual;
     }
 

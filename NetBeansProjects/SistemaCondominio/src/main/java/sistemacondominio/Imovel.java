@@ -2,13 +2,11 @@ package sistemacondominio;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Iterator; //pra conseguir percorrer a lista
 
 
 public class Imovel {
    protected int codigo;
    List<ContaEnergia> EnergiaConta = new ArrayList<>();
-   Iterator<ContaEnergia> it = EnergiaConta.iterator();
    
    public Imovel(int codigo, List<ContaEnergia> EnergiaConta){
        this.codigo = codigo;
@@ -38,20 +36,20 @@ public class Imovel {
    public void valorAcimaMedia(){
       float valorMedio = calculoValorMedio();
       for (ContaEnergia i : EnergiaConta){
-          if(i.valorTotal()>valorMedio){
+          if(i.valorTotal()>valorMedio){ // tem qu exibir o resumo de todas que estão acima da média
               System.out.println(i);
           }
       }
    }
    
    public float contaMaisCara(){ 
-       float maisCara = EnergiaConta.getFirst().valorTotal();
-       while(it.hasNext()){
-           ContaEnergia aux = it.next();
-            if(maisCara<aux.valorTotal()){
-                maisCara = aux.valorTotal();
-            }
-       }
+       float maisCara = EnergiaConta.get(0).valorTotal(); //supondo inicialmente que a mais cara é a primeira conta
+       
+       for(ContaEnergia i: EnergiaConta){
+           if(i.valorTotal()> maisCara){
+               maisCara = i.valorTotal();
+           }
+        }
        return maisCara;   
    }
   
@@ -69,20 +67,20 @@ public class Imovel {
        }
    }
    
-   public ContaEnergia mesProcurado(String mes){
-        ContaEnergia  mesProcurado = null;
+   public ContaEnergia mesProcurado(String mes){ // fiz pra ajudar o método comparaContas
+        ContaEnergia  mesProcurado =null;
         for(int i =0; i< EnergiaConta.size();i++){
-           if(EnergiaConta.get(i).getMesReferencia().equals(mes))
-               mesProcurado = EnergiaConta.get(i);
+           if(EnergiaConta.get(i).getMesReferencia().equalsIgnoreCase(mes))
+                mesProcurado = EnergiaConta.get(i);
        }
-       return mesProcurado;
+        return mesProcurado;
     }
    
    public void comparaContas(String mes1, String mes2){ 
         if(mesProcurado(mes1).valorTotal()>mesProcurado(mes2).valorTotal()){
             System.out.println("O mes de "+ mes1+" possui  o valor mais caro.");
         }else if(mesProcurado(mes1).valorTotal()<mesProcurado(mes2).valorTotal()){
-            System.out.println("O mes de "+ mes1+" possui  o valor mais caro.");  
+            System.out.println("O mes de "+ mes2+" possui  o valor mais caro.");  
            }else{
             System.out.println("Os meses consultados possuem valores iguais.");
            }
